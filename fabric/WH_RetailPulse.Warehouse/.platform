@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "WH_RetailPulse",
+    "description": ""
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "23948a5c-5ca0-8b2c-4438-d5f8d66adca4"
+  }
+}
