@@ -1,0 +1,79 @@
+table vw_monthly_sales
+	lineageTag: fecbef2f-bdcc-4737-990a-d98b6ef83d36
+	sourceLineageTag: [dbo].[vw_monthly_sales]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d670129a-27ff-4fa6-ac0d-c49f71d62953
+		sourceLineageTag: Year
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1e2d2f0c-7208-4ba0-887d-02b8f92bb442
+		sourceLineageTag: Month
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5e3626f6-44e5-42ff-8818-fcf9e267f7a8
+		sourceLineageTag: MonthName
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalRevenue
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 66435b39-6ca2-46fa-afbd-c6eac903db32
+		sourceLineageTag: TotalRevenue
+		summarizeBy: sum
+		sourceColumn: TotalRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalOrders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0475208c-9160-4bd4-be33-f932410aea36
+		sourceLineageTag: TotalOrders
+		summarizeBy: sum
+		sourceColumn: TotalOrders
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsSold
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 26434818-12bd-4fa7-b19f-66cedd95ba44
+		sourceLineageTag: UnitsSold
+		summarizeBy: sum
+		sourceColumn: UnitsSold
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_monthly_sales = entity
+		mode: directLake
+		source
+			entityName: vw_monthly_sales
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

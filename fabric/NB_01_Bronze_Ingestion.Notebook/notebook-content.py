@@ -344,3 +344,151 @@ FROM gold_fact_sales
 # META   "language": "python",
 # META   "language_group": "synapse_pyspark"
 # META }
+
+# CELL ********************
+
+print("Available tables:")
+spark.sql("SHOW TABLES").show(truncate=False)
+
+print("Silver row count:")
+print(spark.table("silver_online_retail").count())
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+from pyspark.sql.functions import sum as spark_sum, count
+
+tables = [
+    "gold_dim_product",
+    "gold_dim_customer",
+    "gold_dim_date",
+    "gold_fact_sales"
+]
+
+for table in tables:
+    print(f"{table}: {spark.table(table).count()} rows")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+spark.sql("""
+SELECT
+    COUNT(*) AS total_rows,
+    ROUND(SUM(Revenue), 2) AS total_revenue,
+    COUNT(DISTINCT InvoiceNo) AS unique_invoices
+FROM gold_fact_sales
+""").show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+spark.sql("""
+SELECT
+    COUNT(*) AS total_rows,
+    SUM(CASE WHEN ProductKey IS NULL THEN 1 ELSE 0 END)
+        AS missing_product_keys,
+    SUM(CASE WHEN DateKey IS NULL THEN 1 ELSE 0 END)
+        AS missing_date_keys,
+    SUM(CASE WHEN CustomerKey IS NULL THEN 1 ELSE 0 END)
+        AS unknown_customer_keys
+FROM gold_fact_sales
+""").show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+spark.table("gold_dim_customer").printSchema()
+spark.table("gold_fact_sales").printSchema()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+spark.sql("""
+MERGE INTO gold_dim_customer AS target
+USING (
+    SELECT
+        CAST(0 AS INT) AS CustomerKey,
+        CAST(NULL AS INT) AS CustomerID,
+        'Unknown' AS Country
+) AS source
+ON target.CustomerKey = source.CustomerKey
+
+WHEN NOT MATCHED THEN
+    INSERT (CustomerKey, CustomerID, Country)
+    VALUES (source.CustomerKey, source.CustomerID, source.Country)
+""")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+spark.sql("""
+UPDATE gold_fact_sales
+SET CustomerKey = 0
+WHERE CustomerKey IS NULL
+""")
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+spark.sql("""
+SELECT
+    COUNT(*) AS total_rows,
+    SUM(CASE WHEN ProductKey IS NULL THEN 1 ELSE 0 END)
+        AS missing_product_keys,
+    SUM(CASE WHEN DateKey IS NULL THEN 1 ELSE 0 END)
+        AS missing_date_keys,
+    SUM(CASE WHEN CustomerKey IS NULL THEN 1 ELSE 0 END)
+        AS missing_customer_keys,
+    SUM(CASE WHEN CustomerKey = 0 THEN 1 ELSE 0 END)
+        AS unknown_customer_rows
+FROM gold_fact_sales
+""").show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }

@@ -1,0 +1,57 @@
+table vw_country_sales
+	lineageTag: 2c9fc7b7-f0ce-49a0-8264-5d27477d4e87
+	sourceLineageTag: [dbo].[vw_country_sales]
+
+	column Country
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4eb63d27-6ad9-44df-975d-5ac2f261de02
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalRevenue
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 2e3bef29-3b4e-4dc6-90cd-d69a96ac400b
+		sourceLineageTag: TotalRevenue
+		summarizeBy: sum
+		sourceColumn: TotalRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TotalOrders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: dbc3b6a5-ab0a-4f11-a003-24a3eb1250aa
+		sourceLineageTag: TotalOrders
+		summarizeBy: sum
+		sourceColumn: TotalOrders
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitsSold
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f9bc6961-3d19-4c78-9184-2124ca42df0d
+		sourceLineageTag: UnitsSold
+		summarizeBy: sum
+		sourceColumn: UnitsSold
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_country_sales = entity
+		mode: directLake
+		source
+			entityName: vw_country_sales
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

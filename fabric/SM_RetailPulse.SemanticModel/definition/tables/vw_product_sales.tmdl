@@ -1,0 +1,67 @@
+table vw_product_sales
+	lineageTag: e0c3a1be-96bc-47d1-9bc6-d21066b8fe2d
+	sourceLineageTag: [dbo].[vw_product_sales]
+
+	column StockCode
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 01dff956-ae4a-40e5-9111-2662387f8d1a
+		sourceLineageTag: StockCode
+		summarizeBy: none
+		sourceColumn: StockCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 663d027f-02d6-4062-a0ec-05419a8745b5
+		sourceLineageTag: Description
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalRevenue
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 02f0a0f8-3dfd-4697-ab68-f80691064538
+		sourceLineageTag: TotalRevenue
+		summarizeBy: sum
+		sourceColumn: TotalRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitsSold
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d9617bdc-fe67-44ef-b410-51c51bfd3054
+		sourceLineageTag: UnitsSold
+		summarizeBy: sum
+		sourceColumn: UnitsSold
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalOrders
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ce7c3070-5d52-4262-9323-90e2af40bb5b
+		sourceLineageTag: TotalOrders
+		summarizeBy: sum
+		sourceColumn: TotalOrders
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_product_sales = entity
+		mode: directLake
+		source
+			entityName: vw_product_sales
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_RetailPulse_Main"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bdfb4e7f-5cde-9ca1-4e21-ad83d793347a"
+  }
+}
